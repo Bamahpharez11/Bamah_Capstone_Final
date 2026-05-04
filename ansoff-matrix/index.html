@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansoff Matrix - Ghana Waste Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+
+            --pen-bg: #eff6ff;
+            --pen-border: #3b82f6;
+            --pen-text: #1e3a8a;
+
+            --dev-bg: #f0fdf4;
+            --dev-border: #22c55e;
+            --dev-text: #14532d;
+
+            --prod-bg: #fffbeb;
+            --prod-border: #f59e0b;
+            --prod-text: #78350f;
+
+            --div-bg: #faf5ff;
+            --div-border: #a855f7;
+            --div-text: #4c1d95;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0 0 1rem 0;
+            background: linear-gradient(135deg, #0f172a 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.05em;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Matrix Layout */
+        .matrix-container {
+            display: grid;
+            grid-template-columns: 60px 1fr 1fr;
+            grid-template-rows: 60px 1fr 1fr;
+            gap: 1.5rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Labels */
+        .label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .label.top-left {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .label.top-1 {
+            grid-column: 2;
+            grid-row: 1;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .label.top-2 {
+            grid-column: 3;
+            grid-row: 1;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .label.left-1 {
+            grid-column: 1;
+            grid-row: 2;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            border-left: 2px solid var(--border-color);
+            padding-left: 1rem;
+        }
+
+        .label.left-2 {
+            grid-column: 1;
+            grid-row: 3;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            border-left: 2px solid var(--border-color);
+            padding-left: 1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            border-top: 8px solid transparent;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin: 0 0 1.5rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .card li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.25rem;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .card li:last-child {
+            margin-bottom: 0;
+        }
+
+        .card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .company-name {
+            font-weight: 700;
+            padding: 0.1rem 0.4rem;
+            border-radius: 0.4rem;
+            font-size: 1rem;
+            vertical-align: middle;
+            margin-right: 0.25rem;
+            display: inline-block;
+        }
+
+        .general-item {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Specific Card Styles */
+        .card.penetration {
+            grid-column: 2;
+            grid-row: 2;
+            background-color: var(--pen-bg);
+            border-color: var(--pen-border);
+        }
+
+        .card.penetration h2 {
+            color: var(--pen-text);
+        }
+
+        .card.penetration li::before {
+            color: var(--pen-border);
+        }
+
+        .card.penetration .company-name {
+            background-color: #dbeafe;
+            color: #1e3a8a;
+        }
+
+        .card.development {
+            grid-column: 3;
+            grid-row: 2;
+            background-color: var(--dev-bg);
+            border-color: var(--dev-border);
+        }
+
+        .card.development h2 {
+            color: var(--dev-text);
+        }
+
+        .card.development li::before {
+            color: var(--dev-border);
+        }
+
+        .card.development .company-name {
+            background-color: #dcfce7;
+            color: #14532d;
+        }
+
+        .card.product {
+            grid-column: 2;
+            grid-row: 3;
+            background-color: var(--prod-bg);
+            border-color: var(--prod-border);
+        }
+
+        .card.product h2 {
+            color: var(--prod-text);
+        }
+
+        .card.product li::before {
+            color: var(--prod-border);
+        }
+
+        .card.product .company-name {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .card.diversification {
+            grid-column: 3;
+            grid-row: 3;
+            background-color: var(--div-bg);
+            border-color: var(--div-border);
+        }
+
+        .card.diversification h2 {
+            color: var(--div-text);
+        }
+
+        .card.diversification li::before {
+            color: var(--div-border);
+        }
+
+        .card.diversification .company-name {
+            background-color: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .matrix-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .label {
+                display: none;
+            }
+
+            .card {
+                grid-column: 1 !important;
+                grid-row: auto !important;
+            }
+
+            .card::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 0.15em;
+                color: var(--text-muted);
+                margin-bottom: 1rem;
+                font-weight: 700;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Ansoff Matrix</h1>
+        <p class="subtitle">Ghana Waste Management Sector Strategies</p>
+    </header>
+
+    <div class="matrix-container">
+        <!-- Top Labels -->
+        <div class="label top-left"></div>
+        <div class="label top-1">Existing Markets</div>
+        <div class="label top-2">New Markets</div>
+
+        <!-- Row 1 -->
+        <div class="label left-1">Existing Products</div>
+
+        <div class="card penetration" data-label="Existing Markets & Products">
+            <h2>Market Penetration</h2>
+            <ul>
+                <li><span class="company-name">Zoomlion</span> expands contracts (MMDA)</li>
+                <li><span class="company-name">CleanLink</span> targets underserved areas</li>
+                <li><span class="company-name">Asadu Royal</span> increases residential collection routes</li>
+            </ul>
+        </div>
+
+        <div class="card development" data-label="New Markets & Existing Products">
+            <h2>Market Development</h2>
+            <ul>
+                <li><span class="company-name">Zoomlion</span> expands to new regions</li>
+                <li><span class="company-name">CleanLink</span> enters new cities</li>
+                <li><span class="company-name">Jekora Ventures</span> expands commercial services to new municipalities
+                </li>
+            </ul>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="label left-2">New Products</div>
+
+        <div class="card product" data-label="Existing Markets & New Products">
+            <h2>Product Development</h2>
+            <ul>
+                <li><span class="company-name">Coliba</span> introduces recycling tracking mobile app</li>
+                <li><span class="company-name">Sesa Recycling</span> launches reward-based collection</li>
+                <li class="general-item">On-demand pickup & Subscription plans</li>
+            </ul>
+        </div>
+
+        <div class="card diversification" data-label="New Markets & New Products">
+            <h2>Diversification</h2>
+            <ul>
+                <li><span class="company-name">Nelplast Ghana</span> manufactures pavement blocks from plastic waste
+                </li>
+                <li><span class="company-name">Trashy Bags Africa</span> creates fashion from upcycled waste</li>
+                <li class="general-item">Waste-to-energy initiatives & Circular economy</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+
+</html>

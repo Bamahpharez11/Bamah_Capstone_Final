@@ -1,0 +1,17 @@
+=== Phase 1: Training Static Classifier (Random Forest) ===
+Static Model loaded successfully from /Users/bamahp/.gemini/antigravity/scratch/sign-language-app/backend/app/models/weights/static_classifier.pkl
+Loading static dataset...
+Training Random Forest Classifier (Static)...
+Static Model trained! Accuracy: 100.00%
+Static Model saved to /Users/bamahp/.gemini/antigravity/scratch/sign-language-app/backend/app/models/weights/static_classifier.pkl
+Static training successful.
+
+=== Phase 2: Training Dynamic Classifier (LSTM) ===
+Initializing MVP Model...
+Starting generic training loop for 30 epochs...
+Epoch 10/30 | Loss: 3.7315
+Epoch 20/30 | Loss: 3.6938
+Epoch 30/30 | Loss: 3.7821
+Training complete. Saving checkpoint.
+Saved mvp_lstm.pth.
+Dynamic training successful.
